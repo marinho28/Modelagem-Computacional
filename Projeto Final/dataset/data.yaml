@@ -1,0 +1,9 @@
+# Configuração do dataset YOLO (classe única).
+# As imagens não estão no repositório (quadros do vídeo da emissora); só as anotações em labels/.
+# O arquivo usado no treino apontava para a pasta do Google Drive; aqui o caminho é relativo.
+path: .
+train: images/train
+val: images/val
+test: images/test
+names:
+  0: pluma
