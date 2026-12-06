@@ -1,0 +1,23 @@
+{
+  "sequencia": "revap_g1_01",
+  "fonte": "G1 Vale do Paraíba / TV Vanguarda — vídeo de morador (Júlio Penido)",
+  "url": "https://g1.globo.com/sp/vale-do-paraiba-regiao/videos-link-vanguarda/video/fumaca-lancada-pela-revap-e-registrada-por-moradores-em-sao-jose-dos-campos-13519011.ghtml",
+  "data_hora_local": "2026-04-03 06:00",
+  "fuso": "America/Sao_Paulo",
+  "incerteza_horario_min": 60,
+  "lat_fonte": -23.19214,
+  "lon_fonte": -45.82874,
+  "lat_camera": null,
+  "lon_camera": null,
+  "incerteza_pos_m": null,
+  "azimute_camera_graus": 100,
+  "camera": "celular, filmagem na mão (zoom variável)",
+  "resolucao_original": "1280x720, 29.97 fps (arquivo baixado do g1)",
+  "condicoes": "crepúsculo, céu com tons rosados, duas chaminés, uma pluma",
+  "observacoes": [
+    "relógio '12:23' na tela é do programa, não da captura",
+    "logo da emissora e faixa com nome aparecem sobre a imagem",
+    "filmagem na mão: tremores, mudanças de zoom/enquadramento, poste e dedo na frente da lente em alguns trechos"
+  ],
+  "sha256_video": "a2c79630079ab5d8c0a0691ee3ad5a72ce0e87aa35a49900821e1bff5b839b8f"
+}

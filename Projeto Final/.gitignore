@@ -1,0 +1,23 @@
+# Vídeo e imagens da emissora (direitos): ficam fora do repositório
+videos/
+quadros/
+para_anotar/
+anotacoes/
+dataset/images/
+saidas/overlays/
+saidas/*.mp4
+*.mp4
+*.mov
+
+# Pesos baixados automaticamente
+sam_b.pt
+
+# Imagens de treino do Ultralytics que mostram quadros do vídeo
+runs/**/train_batch*.jpg
+runs/**/val_batch*.jpg
+runs/**/predicoes_teste/
+
+# Python / Jupyter
+__pycache__/
+.ipynb_checkpoints/
+.DS_Store
