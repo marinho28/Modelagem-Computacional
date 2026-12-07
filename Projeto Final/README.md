@@ -73,7 +73,7 @@ A estrutura espelha a pasta `projeto_pluma` do Google Drive usada no Colab, para
 2. **Obtenha o vídeo**, que não está neste repositório (direitos da emissora). A fonte está em `metadados/revap_g1_01.json`. O trecho analisado vai dos quadros 350 a 1026 do original (22,6 s, 677 quadros, 29,97 fps) e deve ser salvo como `videos/pluma_recorte.mp4`.
 3. Abra o notebook no Google Colab com **GPU (T4)** e execute as células em ordem.
 
-O **treino do YOLO foi feito fora do notebook**, por uma colega do grupo. O notebook usa os pesos prontos em `runs/pluma_v1/weights/best.pt` (yolo11n com pesos pré-treinados no COCO, 60 épocas, entrada de 640 px, lote 16, semente 42).
+O **treino do YOLO foi feito fora do notebook**, por uma colega do grupo. O notebook usa os pesos prontos em `runs/pluma_v1/weights/best.pt` (yolo11n com pesos pré-treinados no COCO, 60 épocas, entrada de 640 px, lote 16, semente 42, aumentos de dados padrão do ultralytics, listados em `args.yaml`).
 
 Ambiente da última execução (do arquivo em `experimentos/`): Python 3.13, NumPy 2.4.6, pandas 2.2.3, OpenCV 4.14.0, ultralytics 8.4.227, torch 2.14.1.
 
