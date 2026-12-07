@@ -30,8 +30,9 @@ flowchart LR
 | Etapa | Resultado |
 | --- | --- |
 | YOLO, validação (6 quadros, época 60 do `results.csv`) | precisão 0,991; recall 1,000; mAP50 1,000; mAP50-95 0,880 |
-| YOLO, teste (6 quadros) | precisão 0,980; recall 1,000; mAP50 1,000; mAP50-95 0,875 (**informados por quem treinou; não reproduzidos neste repositório**) |
+| YOLO, teste (6 quadros, `best.pt`) | precisão 0,980; recall 1,000; mAP50 1,000; mAP50-95 0,875 (reproduzido em 06/12/2026; log em `runs/pluma_v1/avaliacao_teste.txt`) |
 | Detecção nos 677 quadros do recorte (limiar 0,1) | 673 detectados; 4 sem detecção |
+| Falsos positivos (350 quadros de céu sem pluma, limiar 0,1) | 0 detecções; maior confiança 0,0 (negativo fácil: só céu; log em `saidas/teste_ceu_sem_pluma.txt`) |
 | Revisão visual das 46 máscaras do SAM | 45 aceitas; 1 reprovada (quadro 195, poste na frente) |
 | Vento ERA5 (célula −23,25; −45,75, 09:00 UTC) | 1,29 m/s vindo de 13,9°; componente lateral +1,28 m/s (câmera a 100°) |
 | Deslocamento compensado × vento | 37 pares; 19 com deslocamento ≥ 10 px; 10 concordam em sentido (52,6%): **inconclusivo** |
@@ -56,6 +57,7 @@ A estrutura espelha a pasta `projeto_pluma` do Google Drive usada no Colab, para
 │   └── revap_g1_01_divisao_blocos.csv      conjunto de cada quadro
 ├── runs/pluma_v1/                treino do YOLO: pesos, curvas, matriz de confusão
 │   ├── args.yaml, results.csv, results.png, confusion_matrix*.png, Box*_curve.png
+│   ├── avaliacao_teste.txt       log da avaliação no conjunto de teste
 │   └── weights/best.pt
 ├── saidas/                       tabelas geradas pelo notebook
 │   ├── revap_g1_01_atributos.csv                atributos e revisão (colunas validada, nota_revisao)
@@ -71,7 +73,7 @@ A estrutura espelha a pasta `projeto_pluma` do Google Drive usada no Colab, para
 2. **Obtenha o vídeo**, que não está neste repositório (direitos da emissora). A fonte está em `metadados/revap_g1_01.json`. O trecho analisado vai dos quadros 350 a 1026 do original (22,6 s, 677 quadros, 29,97 fps) e deve ser salvo como `videos/pluma_recorte.mp4`.
 3. Abra o notebook no Google Colab com **GPU (T4)** e execute as células em ordem.
 
-O **treino do YOLO foi feito fora do notebook**, por uma colega do grupo. O notebook usa os pesos prontos em `runs/pluma_v1/weights/best.pt` (yolo11n com pesos pré-treinados no COCO, 60 épocas, entrada de 640 px, lote 16, semente 42).
+O **treino do YOLO foi feito fora do notebook**, por uma colega do grupo. O notebook usa os pesos prontos em `runs/pluma_v1/weights/best.pt` (yolo11n com pesos pré-treinados no COCO, 60 épocas, entrada de 640 px, lote 16, semente 42, aumentos de dados padrão do ultralytics, listados em `args.yaml`).
 
 Ambiente da última execução (do arquivo em `experimentos/`): Python 3.13, NumPy 2.4.6, pandas 2.2.3, OpenCV 4.14.0, ultralytics 8.4.227, torch 2.14.1.
 
@@ -82,7 +84,7 @@ Ambiente da última execução (do arquivo em `experimentos/`): Python 3.13, Num
 
 ## Limitações
 
-- **Uma única sequência**, de uma câmera, de um dia: validação e teste têm 6 quadros cada, então as métricas do YOLO são ruidosas e otimistas. Não houve quadros sem pluma na avaliação.
+- **Uma única sequência**, de uma câmera, de um dia: validação e teste têm 6 quadros cada, então as métricas do YOLO são ruidosas e otimistas. Os quadros de validação e teste têm todos pluma; os falsos positivos só foram checados em um vídeo de céu limpo, sem nuvens nem outras fumaças.
 - **Câmera na mão**: o deslocamento do centroide mistura o movimento da fumaça e o da câmera; a compensação (ORB + RANSAC) é pouco confiável com zoom forte.
 - **Pixels, não metros**: sem calibração, todos os atributos são aparentes.
 - **ERA5**: vento a 10 m em grade de cerca de 28 km; a data (03/04/2026) vem da apresentação do vídeo e a hora (05h45 a 06h15 em Brasília) é estimada, com ±1 h. O azimute da câmera (100°) tem incerteza de ±20°.

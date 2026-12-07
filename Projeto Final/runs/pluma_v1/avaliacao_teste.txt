@@ -1,0 +1,14 @@
+Avaliação do best.pt no conjunto de teste (6 quadros: 480, 495, 510, 525, 540, 555)
+Executada em 06/12/2026 no Colab (Tesla T4) por Lívia Costa da Silva.
+Comando: YOLO(".../runs/pluma_v1/weights/best.pt").val(data=".../dataset/data.yaml", split="test", imgsz=640)
+
+Ultralytics 8.4.228 Python-3.13.16 torch-2.14.1+cu130 CUDA:0 (Tesla T4, 14913MiB)
+YOLO11n summary (fused): 101 layers, 2,597,051 parameters, 0 gradients, 6.4 GFLOPs
+val: Scanning .../projeto_pluma/dataset/labels/test... 6 images, 0 backgrounds, 0 corrupt: 100% 6/6
+                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)
+                   all          6          6       0.98          1          1      0.875
+Speed: 0.2ms preprocess, 7.8ms inference, 0.0ms loss, 1.9ms postprocess per image
+
+Valores impressos: P = 0.98024, R = 1.0, mAP50 = 1.0, mAP50-95 = 0.8754785478547854
+O resumo do val mostra apenas o total de imagens (6), sem listar os quadros individualmente.
+Peso usado: best.pt (o last.pt não está na pasta).

@@ -1,0 +1,10 @@
+Checagem de falsos positivos: best.pt em videos/negativos_ceu_01.mp4 (céu sem pluma)
+Executada em 06/12/2026 no Colab. Parâmetros: conf=0.1, imgsz=640, todos os quadros do vídeo.
+
+quadros analisados: 350
+quadros com detecção (conf >= 0.1): 0 de 350
+quadros com detecção (conf >= 0.25): 0 de 350
+quadros com detecção (conf >= 0.5): 0 de 350
+maior confiança em qualquer quadro: 0.0
+
+Limite: 350 quadros consecutivos de um único trecho de céu (negativo fácil); não cobre nuvens nem outras fumaças.
